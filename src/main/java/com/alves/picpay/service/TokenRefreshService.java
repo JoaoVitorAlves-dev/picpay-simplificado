@@ -42,7 +42,6 @@ public class TokenRefreshService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
         if (refreshToken.getExpiraEm().isBefore(Instant.now())) {
-            refreshTokenRepository.delete(refreshToken);
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Token expirado.");
         }
 
