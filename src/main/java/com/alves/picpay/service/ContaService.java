@@ -91,10 +91,13 @@ public class ContaService {
     @Transactional
     public void atualizar(Long id, LoginRequest login, Authentication auth) {
         Usuario usuario = usuarioRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        if (!usuario.getUsername().equalsIgnoreCase(auth.getName())) {
+
+        if (!usuario.getUsername().equals(auth.getName())) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
-        if (usuarioRepository.existsByUsername(login.username())) {
+
+        if (!usuario.getUsername().equals(login.username())
+                && usuarioRepository.existsByUsername(login.username())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT);
         }
 

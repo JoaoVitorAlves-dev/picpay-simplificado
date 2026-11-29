@@ -49,7 +49,7 @@ public class TransferenciaService {
         }
 
         contaTransferencia.setSaldo(contaTransferencia.getSaldo().add(request.valorTransferencia()));
-        contaLogada.setSaldo(contaTransferencia.getSaldo().subtract(request.valorTransferencia()));
+        contaLogada.setSaldo(contaLogada.getSaldo().subtract(request.valorTransferencia()));
 
         contaRepository.save(contaTransferencia);
         contaRepository.save(contaLogada);
