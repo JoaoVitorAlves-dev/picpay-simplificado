@@ -20,8 +20,8 @@ public class Conta {
     @Column(name = "nome_usuario", nullable = false)
     private String nomeUsuario;
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "usuario_id", nullable = false)
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id", nullable = false, unique = true)
     private Usuario usuario;
 
     @Column(nullable = false)
@@ -45,11 +45,6 @@ public class Conta {
 
     @UpdateTimestamp
     private LocalDateTime updatedAt;
-
-    @PrePersist
-    public void prePersist() {
-        this.nomeUsuario = usuario.getUsername();
-    }
 
     public String getUuid() {
         return uuid;

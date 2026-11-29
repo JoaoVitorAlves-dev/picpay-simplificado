@@ -41,7 +41,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/conta/auth/listar").hasAnyRole("ADMIN", "DESENVOLVEDOR")
                         .requestMatchers(HttpMethod.POST,"/conta/auth/login", "/conta/auth/register", "/conta/auth/refresh").permitAll()
                         .requestMatchers(HttpMethod.PATCH, "/conta/auth/atualizar/{id}").authenticated()
-                        .requestMatchers(HttpMethod.DELETE, "/conta/auth/apagarPorToken").permitAll()
+                        .requestMatchers(HttpMethod.DELETE, "/conta/auth/apagarPorToken").authenticated()
 
                         .requestMatchers(HttpMethod.GET, "/deposito/listar").hasAnyRole("ADMIN", "DESENVOLVEDOR")
                         .requestMatchers(HttpMethod.POST, "/deposito/depositar").authenticated()
