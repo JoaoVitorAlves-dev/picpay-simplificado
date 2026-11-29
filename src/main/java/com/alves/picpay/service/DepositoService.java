@@ -38,10 +38,6 @@ public class DepositoService {
         Conta contaLogada = contaRepository.findByNomeUsuario(auth.getName())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
 
-        if (contaLogada.getSaldo().compareTo(deposito.valor()) < 0) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
-        }
-
         if (contaLogada.getSaldo().compareTo(deposito.valor()) >= 0) {
             contaLogada.setSaldo(contaLogada.getSaldo().subtract(deposito.valor()));
         } else {
